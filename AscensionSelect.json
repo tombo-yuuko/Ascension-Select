@@ -1,0 +1,11 @@
+{
+  "id": "AscensionSelect",
+  "name": "Ascension Select",
+  "author": "",
+  "description": "Adds each ascension level as its own Custom Run modifier, so you can pick exactly the ascensions you want.",
+  "version": "1.0.0",
+  "has_pck": false,
+  "has_dll": true,
+  "dependencies": [],
+  "affects_gameplay": true
+}

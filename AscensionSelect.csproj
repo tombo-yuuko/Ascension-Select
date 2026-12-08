@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>AscensionSelect</AssemblyName>
+    <RootNamespace>AscensionSelect</RootNamespace>
+    <Version>1.0.0</Version>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!--
+      The game folder. Defaults to two levels up (repo cloned into <game>\mods_src\AscensionSelect).
+      Elsewhere, build with: dotnet build -c Release -p:GameDir="D:\path\to\Slay the Spire 2"
+    -->
+    <GameDir Condition="'$(GameDir)' == ''">$(MSBuildProjectDirectory)\..\..</GameDir>
+    <GameData>$(GameDir)\data_sts2_windows_x86_64</GameData>
+    <ModOutDir>$(GameDir)\mods\AscensionSelect</ModOutDir>
+    <!-- The Workshop uploader is its own project; keep its files out of the mod. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);tools/**;workshop/**</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <!-- Reference the game's own assemblies; never copy them into the mod folder. -->
+  <ItemGroup>
+    <Reference Include="sts2"><HintPath>$(GameData)\sts2.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="GodotSharp"><HintPath>$(GameData)\GodotSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(GameData)\0Harmony.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="AscensionSelect.json" />
+  </ItemGroup>
+
+  <!--
+    Install: copy only the DLL and the manifest. The game treats EVERY .json in a mod folder as a
+    manifest, so the build's deps.json must never land there.
+  -->
+  <Target Name="InstallMod" AfterTargets="Build">
+    <MakeDir Directories="$(ModOutDir)" />
+    <Copy SourceFiles="$(TargetPath);$(MSBuildProjectDirectory)\AscensionSelect.json" DestinationFolder="$(ModOutDir)" />
+    <Message Importance="high" Text="Installed AscensionSelect to $(ModOutDir)" />
+  </Target>
+
+</Project>
