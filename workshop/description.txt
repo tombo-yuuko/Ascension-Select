@@ -1,7 +1,7 @@
 Pick exactly the ascensions you want. Want Double Boss without Scarcity? Now you can.
 
 [h2]What it does[/h2]
-Adds each ascension level as its own tickbox at the bottom of the [b]Custom Run[/b] modifier list, with the game's own names and descriptions.
+Adds each ascension level as its own checkbox at the bottom of the [b]Custom Run[/b] modifier list, with the game's own names and descriptions.
 
 [list]
 [*][b]Checked levels add to the existing ascension selector.[/b] Ascension 5 plus Double Boss gives you levels 1-5 and 10.
@@ -9,10 +9,10 @@ Adds each ascension level as its own tickbox at the bottom of the [b]Custom Run[
 [*]Every level can be checked, whatever ascension you've unlocked.
 [*]Randomize won't check ascension levels. Add them yourself after randomizing.
 [*]Hidden in Dread mode, which always plays at Ascension 10.
-[*]Neow still offers the normal blessings when you've only ticked ascension levels.
+[*]Neow still offers the normal blessings when you've only checked ascension levels.
 [/list]
 
 Custom Runs don't count towards ascension unlocks, epochs or achievements, so your progress isn't affected.
 
 [h2]Multiplayer[/h2]
-This mod changes gameplay, so [b]every player in the lobby needs it[/b]. The host's ticks are sent to everyone. To join a lobby without it, turn the mod off in the game's Mods menu.
+This mod changes gameplay, so [b]every player in the lobby needs it[/b]. The host's checks are sent to everyone. To join a lobby without it, turn the mod off in the game's Mods menu.
